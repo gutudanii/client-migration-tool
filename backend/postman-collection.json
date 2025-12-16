@@ -1,0 +1,136 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Client Migration API",
+    "description": "API documentation for Client Migration Service",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/api/migrate/{id}": {
+      "post": {
+        "tags": [
+          "client-migration-controller"
+        ],
+        "summary": "Migrate Client",
+        "description": "Migrate a client from the legacy system to the new system by providing the client ID.",
+        "operationId": "migrateClient",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrateClientResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/new/clients": {
+      "get": {
+        "tags": [
+          "client-migration-controller"
+        ],
+        "summary": "Get Migrated Clients",
+        "description": "Retrieve a list of clients that have been successfully migrated.",
+        "operationId": "getMigratedClients",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClientResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/legacy/clients": {
+      "get": {
+        "tags": [
+          "client-migration-controller"
+        ],
+        "summary": "Get Legacy Clients",
+        "description": "Retrieve a list of legacy clients that have not been migrated yet.",
+        "operationId": "getLegacyClients",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClientResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MigrateClientResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "migrated": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ClientResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "migrated": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}
